@@ -40,6 +40,9 @@ button:disabled{opacity:.45}
 #letter h2{line-height:64px;color:#1f3fae}
 #letter p{margin-bottom:32px;color:#1f3fae}
 #letter .red{color:#cf1f2e}
+#letter ul{list-style:none;margin:0 0 32px;padding:0;color:#cf1f2e}
+#letter li{display:flex;justify-content:space-between;max-width:270px}
+#letter b{font-weight:400}
 #grade{position:absolute;top:44px;right:26px;font:400 78px/84px "Reenie Beanie","Segoe Print",cursive;color:#cf1f2e;transform:rotate(9deg);min-width:92px;text-align:center;border:3px solid #cf1f2e;border-radius:52% 48% 55% 45%/48% 56% 44% 52%}
 </style>
 </head>
@@ -52,14 +55,14 @@ button:disabled{opacity:.45}
 
   <section class="screen" id="title">
     <p id="how">Drag to move. Only your red dot can get hit. The eraser, or a second finger, rubs out everything.</p>
-    <button id="go">Fight the cake</button>
+    <button id="go">Main yuk</button>
     <button id="fresh" class="quiet" hidden>Start from the beginning</button>
   </section>
 
   <section class="screen" id="over" hidden><div class="note">
     <h2 id="overT"></h2>
     <p id="overP"></p>
-    <button id="again">Again</button>
+    <button id="again">Lagi</button>
     <button id="quit" class="quiet" hidden>I give up, just give me my present</button>
   </div></section>
 
@@ -71,14 +74,29 @@ button:disabled{opacity:.45}
     <p>You were born on 31 December, the very last day of the year. Even being born, you left it to the last minute.</p>
     <p>Every year the whole planet counts down and sets off fireworks on your birthday. Not one of them is for you.</p>
     <p>In games, you're a carry. As in, we carry you. In sports, you're a key player for whoever is against you.</p>
+    <p>Last year I wished you'd stop having skill issue. You just played this game. It didn't work.</p>
     <p>And you just spent all that time fighting a cake when we both know you wanted to eat it.</p>
     <p class="red" id="stats"></p>
-    <p>You're my best, best, best friend. Nobody else applied, but still. Now go eat something. Like you needed me to tell you.</p>
+    <p>You sent me 6,207 messages since November last year. I checked them all, like a teacher:</p>
+    <ul>
+      <li>just "P"<b>248</b></li>
+      <li>"bntr" or "wait"<b>126</b></li>
+      <li>*fixing your typo<b>83</b></li>
+      <li>makan<b>43</b></li>
+      <li>mandi<b>28</b></li>
+      <li>cuci piring<b>12</b></li>
+      <li>"What is berak"<b>1</b></li>
+    </ul>
+    <p>It was Barrack. Barrack Obama.</p>
+    <p>One time I waited 5 hours for you to come play. I'd do it again. Don't tell anyone.</p>
+    <p>On my birthday you called me your best friend with 13 BESTs. So you're my best ×14 friend. Nobody else applied, but still. That's 14. I win.</p>
+    <p>Friends since TK, so it's too late to leave now. Happy birthday, my curly curly friend. Now go makan. Like you needed me to tell you.</p>
     <p>From your best friend, who is better at this game</p>
+    <p class="red">PS. Udh baca? Don't just reply "P".</p>
     <button id="replay">Fight it again</button>
   </article></section>
 
-  <section class="screen" id="pause" hidden><div class="note"><h2>Paused</h2><p>The cake is waiting. It has nowhere to be.</p><button id="resume">Keep going</button></div></section>
+  <section class="screen" id="pause" hidden><div class="note"><h2>Bentar...</h2><p>Lagi makan? Mandi? Cuci piring? Take your time. The cake is used to it.</p><button id="resume">Udh, lanjut</button></div></section>
   <section class="screen" id="turn" hidden><p>Turn your phone upright. The cake is tall.</p></section>
   <button id="mute" aria-label="Sound" aria-pressed="true"></button>
 </main>
@@ -95,12 +113,15 @@ let W=400,S=0;
 /* ---------- words ---------- */
 const ROUNDS=[
   {name:'Back pain',hp:300,line:'Starts today. Watch out, the walking sticks curve.'},
-  {name:'Bad wifi',hp:260,line:'Everything freezes, then catches up all at once. Your favourite excuse.'},
-  {name:'Bedtime, 8pm',hp:340,line:'Alarm clocks stop, then come straight for you. Try to keep your eyes open.'},
+  {name:'Bad wifi',hp:260,line:'Jlk parah. Everything freezes, then catches up all at once. And now the cake can spam P too.'},
+  {name:'Bedtime, 8pm',hp:340,line:'TIDUR WOI. Step 1, tutup mata. Step 2, good luck. Alarm clocks stop, then come straight for you.'},
   {name:'11:59 pm',hp:1,time:35,line:'Survive until midnight. The fireworks were never for you. Tonight they are aimed at you.'}];
-const HIT=['Skill issue.','That was the slow one.','Blame the wifi. Go on.','I am a dessert.','Did you dodge INTO that?','Old reflexes.','I have no legs, Tian.','Ouch. Embarrassing.','You had so much room.'];
-const EAT={pizza:['Eating mid-fight. Of course.','Healed by pizza. On brand.'],wing:['Chicken power.','Greasy fingers, triple shot.'],ball:['A shot on target? You?','Screenshot this.']};
-const LOSE=['Beaten by a dessert.','The cake was not even trying.','My turn. Give me the phone.','Red means bad. Quick reminder.','Interesting strategy. The dying one.','You had a whole page to stand on.','I would blame the wifi too.','The eraser is free, by the way.','It has no legs and it is winning.','Even the candles are laughing, and they are on fire.','Do you want me to hold your hand?','Take a break. Eat something. You were going to anyway.'];
+const HIT=['Skill issue.','DWONGO.','Ez.','1v1 me, noob.','Ngelawak.','Kok bisa kena itu?','Bntr, ketawa dlu.','I am a dessert.','Did you dodge INTO that?','I have no legs, Tian.','That was the slow one.'];
+const HITR=[['Old reflexes.','Ouch. Embarrassing.'],['Bales dong!','Left on read.','FAKE FRIEND!','Blame the wifi. Go on.'],['Udh di suruh tidur.','TIDUR WOI!','Ketiduran?','Hwod. Gadusm. Jakoslabu.'],['Bntr lagi. Bntr.','Happy skill issue to you.']];
+const SPAM=['P','P P P','P P P P P','P','WOI','P P P P'];
+const EAT={pizza:['Internasional good competition number 1.','Lagi makan. Of course.','You have GPS for food.'],wing:['Big back time.','See food, suddenly fast.'],ball:['Learn more about basket.','A shot on target? You?']};
+const LOSE=['Skill issue. Again.','Gold medal, internasional fart comp. Bronze medal, dodging.','Beaten by a dessert.','Did you stop to cuci piring?','Bot. Litreally.','Weh 1%. Your battery or your skill?','First "what is berak", now this.','Mati lampu? No? So it was just you.','It has no legs and it is winning.','Mandi dlu. See you in 5 hours.','Adopt Me is easier. Go.','Red means bad. Quick reminder.','Say "bntr" one more time.','Even the candles are laughing, and they are on fire.','Do you want me to hold your hand?','Take a break. Makan dlu. You were going to anyway.'];
+const LOSER=[[],['Wifi jlk parah. Sure, Tian.','248 Ps and you could not dodge 3.'],['Udh di suruh tidur.','Ketiduran again?'],['So close. Bntr lagi. Bntr.']];
 
 /* ---------- pen: every line is drawn twice, a bit wrong, in three takes ---------- */
 let seed=1;const R=()=>(seed=seed*16807%2147483647)/2147483647, J=a=>(R()-.5)*2*a;
@@ -159,7 +180,8 @@ function tian(g){
   const b=[[-13,-10],[13,-10],[14,18],[-14,18],[-13,-10]];fill(g,b,'#fff');fill(g,b,YEL,.85);pen(g,b,BLUE,2.200);
   pen(g,[[-8,8],[-4,7],[-4,10],[-7,11],[-3,12],[-4,15],[-8,15]],BLUE,1.600,.4);pen(g,[[4,7],[4,15]],BLUE,1.600,.4);
   const h=[[-17,-38],[16,-39],[17,-13],[-16,-12],[-17,-38]];fill(g,h,'#fff');pen(g,h,BLUE,2.300,1);
-  scrib(g,[[-19,-41],[-10,-45],[12,-45],[19,-40],[17,-30],[8,-34],[0,-30],[-8,-34],[-17,-28]],INK,2.200,.3,2,.95);
+  scrib(g,[[-18,-41],[-10,-45],[12,-45],[18,-40],[16,-33],[-16,-33]],INK,2.600,.3,1.600,.9);
+  for(const[x,y]of[[-19,-28],[-20,-36],[-15,-43],[-9,-34],[0,-35],[9,-34],[15,-43],[20,-36],[19,-28]]){fill(g,oval(x,y,5.200,4.800),INK,.95);pen(g,oval(x,y,5,4.600),INK,1.800,.8);pen(g,oval(x+.5,y+.5,2.200,2,-2.600,.6),'#8b8d97',1.100,.2,1)}
   fill(g,oval(-6,-24,2,2.500),INK);fill(g,oval(7,-24,2,2.500),INK);pen(g,[[-5,-17],[1,-15],[8,-18]],BLUE,1.800,.5);
   const t=[[-10,-43],[1,-65],[11,-44],[-10,-43]];fill(g,t,'#fff');scrib(g,t,RED,4,.4,1.800,.9);pen(g,t,BLUE,2);pen(g,oval(1,-67,3.500),RED,2,.8);
 }
@@ -168,6 +190,7 @@ const ART={
   pill:[12,16,g=>{const p=[...oval(0,-6,6,6,Math.PI,TAU),...oval(0,6,6,6,0,Math.PI),[-6,-6]];fill(g,p,'#fff');scrib(g,[[-7,0],[7,0],[7,13],[-7,13]],RED,2.200,.4,1.800,1);pen(g,p,RED,2.200,.6)}],
   wifi:[17,17,g=>{fill(g,oval(0,0,14),'#fff');for(const r of[13,8,3.500])pen(g,oval(0,7,r,r,-2.350,-.8),RED,2.800,.5);pen(g,[[-11,9],[11,-11]],RED,2.400)}],
   z:[14,14,g=>{const p=[[-7,-8],[8,-9],[-8,8],[8,8]];pen(g,p,'#fff',9,0,1);pen(g,p,RED,3.400,.9,3)}],
+  p:[13,16,g=>{const l=[[[-5,11],[-5,-10]],[[-5,-10],[3,-10],[8,-5],[3,1],[-5,1]]];for(const q of l)pen(g,q,'#fff',10,0,1);for(const q of l)pen(g,q,RED,3.800,.9,3)}],
   clock:[19,21,g=>{for(const s of[-1,1]){const b=oval(s*8,-12,5);fill(g,b,'#fff');scrib(g,b,RED,2.200,.5,2,1);pen(g,b,RED,1.800)}const f=oval(0,1,12.500);fill(g,f,'#fff');pen(g,f,RED,2.800);pen(g,[[0,-7],[0,1],[5,5]],RED,2.200,.4)}],
   spark:[13,13,g=>{fill(g,oval(0,0,7),'#fff');for(let i=0;i<4;i++){const a=i*Math.PI/4;pen(g,[[-Math.cos(a)*10,-Math.sin(a)*10],[Math.cos(a)*10,Math.sin(a)*10]],RED,2.200,.6)}}],
   lag:[34,50,g=>{const b=[[-28,-44],[28,-43],[29,43],[-28,44],[-28,-44]];fill(g,b,'#fff');scrib(g,b,RED,6,-.8,1.600,.5);pen(g,b,RED,3.200,1.400,3)}],
@@ -206,6 +229,12 @@ const boil=o=>calm?0:((G.t*6|0)+o)%3;
 function put(k,x,y,a=0,z=1,o=0){const s=SPR[k],i=s.f[boil(o)];if(!a&&z===1){c.drawImage(i,x-s.w,y-s.h,s.w*2,s.h*2);return}c.save();c.translate(x,y);c.rotate(a);c.scale(z,z);c.drawImage(i,-s.w,-s.h,s.w*2,s.h*2);c.restore()}
 function text(t,x,y,size=26,col=INK,al='left',f=HAND){c.font=`${size}px ${f}`;c.textAlign=al;c.textBaseline='alphabetic';c.lineJoin='round';c.strokeStyle=PAPER;c.lineWidth=6;c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)}
 
+function speak(){
+  c.font='29px '+HAND;const w=t=>c.measureText(t).width;let L=[said];
+  if(w(said)>W*.72){const m=said.length/2,at=[...said.matchAll(/ /g)].map(q=>q.index).sort((a,b)=>Math.abs(a-m)-Math.abs(b-m))[0];L=[said.slice(0,at),said.slice(at+1)]}
+  const h=Math.max(...L.map(w))/2+12,x=clamp(B.x,Math.min(h,W/2),Math.max(W-h,W/2));L.forEach((t,i)=>text(t,x,B.y+112+i*28,29,INK,'center'));
+}
+
 /* ---------- sound ---------- */
 let ac,nb,loud=true,step=0,stepT=0;
 const wake=()=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()?.catch?.(()=>{});if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}}catch{}};
@@ -230,7 +259,7 @@ function birthdaySong(){
 const buzz=ms=>{try{navigator.vibrate?.(ms)}catch{}};
 
 /* ---------- state ---------- */
-const G={mode:'title',round:0,t:0,time:0,hits:0,deaths:0,shake:0,graze:0,lagged:false,lid:0,clock:0,quit:false,paused:false};
+const G={mode:'title',round:0,t:0,time:0,hits:0,deaths:0,shake:0,graze:0,lagged:false,lid:0,clock:0,quit:false,paused:false,own:[0,0,0,0],gen:0};
 const P={x:200,y:600,hp:3,inv:0,tri:0,fire:0,lean:0,rub:2};
 const B={x:200,y:205,hp:1,t:0,a:0,b:0,c:0,spin:0,hit:0,dir:1};
 let shots=[],foes=[],lanes=[],drops=[],bits=[],rockets=[],dropT=6,dropN=0,wait=0,candles=[],said='',sayT=0,rubT=0,tries=0,saved=0;
@@ -239,14 +268,14 @@ const keep=()=>{try{localStorage.setItem('tian-cake',JSON.stringify({tries,round
 const show=id=>{for(const s of document.querySelectorAll('.screen'))if(s.id!=='turn')s.hidden=s.id!==id;$('rub').hidden=!['play','intro'].includes(G.mode)};
 const say=(t,d=1.500)=>{said=t;sayT=d};
 const rubs=()=>{$('rubN').textContent='x'+P.rub};
-function title(){$('go').textContent=saved?'Keep fighting':'Fight the cake';$('fresh').hidden=!saved;$('how').hidden=!!saved}
+function title(){$('go').textContent=saved?'Lanjut main':'Main yuk';$('fresh').hidden=!saved;$('how').hidden=!!saved}
 function startRound(r,quick){
-  G.round=saved=r;G.mode='intro';wait=quick?.9:3.200;foes=[];lanes=[];shots=[];drops=[];rockets=[];dropT=6;dropN=0;sayT=0;keep();
+  G.round=saved=r;G.mode='intro';wait=quick?.9:4;foes=[];lanes=[];shots=[];drops=[];rockets=[];dropT=6;dropN=0;sayT=0;keep();
   B.hp=ROUNDS[r].hp;B.t=0;B.a=.5;B.b=1;B.c=2.600;B.spin=0;B.dir=1;G.clock=ROUNDS[r].time||0;G.lid=0;G.lagged=false;
   Object.assign(P,{hp:3,inv:0,tri:0,rub:HARD.rub});G.graze=0;P.x=W/2;P.y=600;drag=null;rubs();
   $('cardT').textContent=ROUNDS[r].name;$('cardP').textContent=ROUNDS[r].line;show(quick?'':'card');scratch(.3,.12,900,3000);
 }
-function newGame(r=0){Object.assign(G,{time:0,hits:0,deaths:0,quit:false});B.x=W/2;bits=[];tries++;startRound(r)}
+function newGame(r=0){Object.assign(G,{time:0,hits:0,deaths:0,quit:false,own:[0,0,0,0],gen:0});B.x=W/2;bits=[];tries++;startRound(r)}
 function burst(x,y,n,cols,v=200,life=.6){for(let i=0;i<(calm?n/3:n)&&bits.length<220;i++){const a=rnd(0,TAU),s=rnd(.25,1)*v;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:life*rnd(.5,1),m:life,c:pick(cols),w:rnd(1.500,3)})}}
 function hurt(){
   if(P.inv>0||G.mode!=='play')return;
@@ -255,9 +284,9 @@ function hurt(){
   if(P.hp<=0){
     G.deaths++;G.mode='over';sayT=0;buzz([80,40,120]);
     const r=ROUNDS[G.round],left=G.round===3?Math.ceil(G.clock)+' seconds from midnight.':Math.ceil(100*B.hp/r.hp)+'% of the cake was left.';
-    $('overT').textContent=LOSE[(G.deaths-1)%LOSE.length];$('overP').textContent=`Try ${tries}. ${left}`;$('quit').hidden=G.deaths<10;
+    const L=LOSER[G.round][G.own[G.round]++]??LOSE[G.gen++%LOSE.length];$('overT').textContent=L;$('overT').style.fontSize=L.length>30?'37px':'';$('overP').textContent=`Try ${tries}. ${left}`;$('quit').hidden=G.deaths<10;
     const a=[$('again'),$('quit')];a.forEach(b=>b.disabled=true);setTimeout(()=>{a.forEach(b=>b.disabled=false);if(G.mode==='over')a[0].focus({preventScroll:true})},450);show('over');
-  }else say(pick(HIT));
+  }else say(pick(Math.random()<.45?HITR[G.round]:HIT));
 }
 function erase(){
   if(G.mode!=='play'||rubT>0)return;
@@ -283,7 +312,7 @@ function attacks(dt){
   }else if(G.round===1){
     every('c',mad?1.900:2.300,()=>{burst(B.x,B.y,14,[INK]);B.x=rnd(95,W-95);burst(B.x,B.y,14,[INK]);ring('wifi',B.x,B.y+20,mad?13:10,150,8);tone(900,.1,'square',.04,200)});
     every('a',mad?1.450:1.750,()=>{const w=W/5,set=new Set([clamp(P.x/w|0,0,4)]);while(set.size<3)set.add(Math.random()*5|0);for(const i of set)lanes.push({x:i*w,w,t:.8});tone(660,.07,'square',.05);tone(660,.07,'square',.05,660,.13)});
-    every('b',mad?.8:1,()=>fan('wifi',B.x,B.y+30,aim,3,.3,215,8));
+    every('b',mad?.8:1,()=>{fan('p',B.x,B.y+30,aim,3,.3,215,8);if(sayT<=0)say(pick(SPAM),.6)});
   }else if(G.round===2){
     glide(.6);if(Math.floor(B.t/3.500)%2!==(B.dir<0?1:0))B.dir*=-1;
     every('a',mad?.13:.155,()=>{B.spin+=.23*B.dir;for(let i=0;i<HARD.arms;i++)foe('z',B.x,B.y+10,B.spin+i*TAU/HARD.arms,138,8)});
@@ -336,7 +365,7 @@ function update(dt){
     const live=a=>a.filter(o=>!o.dead);shots=live(shots);foes=live(foes);lanes=live(lanes);drops=live(drops);rockets=live(rockets);
     if(G.mode==='play'&&B.hp<=0){
       foes=[];lanes=[];drops=[];shots=[];rockets=[];G.lid=0;G.lagged=false;rubT=0;burst(B.x,B.y,70,[RED,INK,BLUE],380,1);G.shake=.5;tone(300,.6,'sawtooth',.1,40);scratch(.5,.3,2000,200);
-      G.mode='fall';wait=1.900;show('');say(['My back! MY BACK!','Disconnected. Unfair.','Fine. Five more minutes.','11:59:59. How?!'][G.round],1.800);
+      G.mode='fall';wait=1.900;show('');say(['My back! MY BACK!','Left on read. Wow.','Fine. Bntr, 5 menit.','11:59:59. How?!'][G.round],1.800);
     }
   }
   if(G.mode==='fall'&&(wait-=dt)<=0)G.round<3?startRound(G.round+1):toCandles();
@@ -355,7 +384,7 @@ function blow(k){if(!k||!k.lit)return;k.lit=false;burst(cx(k),cy(k),8,[PENCIL],7
 function toEnd(){
   G.mode='end';const s=Math.round(G.time),n=G.deaths;
   $('grade').textContent=G.quit?'F':n===0?'A':n<4?'B-':n<9?'C':n<16?'D':'D-';
-  $('stats').textContent=G.quit?`You did not beat the cake. You lost ${n} times and then asked it nicely. Everyone will hear about this.`:`Fighting time ${s/60|0}:${String(s%60).padStart(2,'0')}. Hit ${G.hits} times. Lost to a cake ${n===1?'once':n+' times'}. ${n===0?'Suspicious. Who was holding the phone?':n<9?'Annoyingly decent.':'But you did it. I am as surprised as you are.'}`;
+  $('stats').textContent=G.quit?`You did not beat the cake. You lost ${n} times and then asked it nicely. No 50 robux for trying.`:`Fighting time ${s/60|0}:${String(s%60).padStart(2,'0')}. Hit ${G.hits} times. Lost to a cake ${n===1?'once':n+' times'}. ${n===0?'Suspicious. Who was holding the phone?':n<9?'Annoyingly decent.':'But you did it. I am as surprised as you are.'}`;
   show('end');$('end').scrollTop=0;birthdaySong();title();
 }
 
@@ -378,7 +407,7 @@ function draw(){
     if(G.mode!=='over'&&(P.inv<=0||(G.t*14|0)%2))put('tian',P.x,P.y,P.lean*.14);
     for(const r of rockets){put('aim',r.x,r.y);const u=1-r.t/r.m;put('rocket',r.sx+(r.x-r.sx)*u,H+20+(r.y-H-20)*u)}
     for(const f of foes)if(f.k==='lag'){put('lag',f.x,f.y,0,f.w/56);text('999',f.x,f.y+2,27,RED,'center');text('ms',f.x,f.y+22,22,RED,'center')}else put(f.k,f.k==='clock'&&f.t>.9&&f.t<1.350?f.x+rnd(-2.500,2.500):f.x,f.y,f.spin?f.a:0,1,f.o);
-    if(G.lid>0){c.save();c.beginPath();c.rect(0,84,W,H);c.clip();c.drawImage(lid,0,84-300*(1-G.lid),W,300);c.restore()}
+    if(G.lid>0){c.save();c.beginPath();c.rect(0,84,W,H);c.clip();c.drawImage(lid,0,84-300*(1-G.lid),W,300);c.font='46px '+SCRAWL;c.textAlign='center';c.fillStyle=PAPER;c.fillText('mati lampu',W/2,230-300*(1-G.lid));c.restore()}
     if(G.mode!=='over'){c.beginPath();c.arc(P.x,P.y,5.500,0,TAU);c.fillStyle='#fff';c.fill();c.beginPath();c.arc(P.x,P.y,3.800,0,TAU);c.fillStyle=RED;c.fill()}
     if(rubT>0){const e=(1-rubT/.4)*(W+80)-20;c.save();c.translate(e,H/2);c.rotate(-.05);c.fillStyle='#fcfcfacc';c.fillRect(-70,-H*.6,70,H*1.200);c.fillStyle='#f4a3b4';c.fillRect(0,-H*.6,34,H*1.200);c.strokeStyle=INK;c.lineWidth=3;c.strokeRect(0,-H*.6,34,H*1.200);c.restore()}
     text(ROUNDS[G.round].name,46,31,30);
@@ -387,7 +416,7 @@ function draw(){
     const hy=G.round===3?66:70,hx=G.round===3?W-112:58;for(let i=0;i<3;i++)put(i<P.hp?'heart':'noheart',hx+i*27,hy);
     if(G.round<3)text('try '+tries,W-60,78,24,PENCIL,'right');
     if(G.lagged)text('reconnecting...',W/2,330,34,RED,'center',SCRAWL);
-    if(sayT>0)text(said,clamp(B.x,W*.42,W*.58),B.y+112,29,INK,'center');
+    if(sayT>0)speak();
   }
   for(const b of bits){c.globalAlpha=clamp(b.l/b.m*1.600,0,1);c.strokeStyle=b.c;c.lineWidth=b.w;c.lineCap='round';c.beginPath();c.moveTo(b.x,b.y);c.lineTo(b.x-b.vx*.035,b.y-b.vy*.035);c.stroke()}c.globalAlpha=1;
 }
