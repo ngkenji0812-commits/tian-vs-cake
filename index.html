@@ -63,6 +63,7 @@ button:disabled{opacity:.45}
     <h2 id="overT"></h2>
     <p id="overP"></p>
     <button id="again">Lagi</button>
+    <button id="skip" class="quiet" hidden></button>
     <button id="quit" class="quiet" hidden>I give up, just give me my present</button>
   </div></section>
 
@@ -259,12 +260,12 @@ function birthdaySong(){
 const buzz=ms=>{try{navigator.vibrate?.(ms)}catch{}};
 
 /* ---------- state ---------- */
-const G={mode:'title',round:0,t:0,time:0,hits:0,deaths:0,shake:0,graze:0,lagged:false,lid:0,clock:0,quit:false,paused:false,own:[0,0,0,0],gen:0};
+const G={mode:'title',round:0,t:0,time:0,hits:0,deaths:0,shake:0,graze:0,lagged:false,lid:0,clock:0,quit:false,paused:false,own:[0,0,0,0],gen:0,skips:0};
 const P={x:200,y:600,hp:3,inv:0,tri:0,fire:0,lean:0,rub:2};
 const B={x:200,y:205,hp:1,t:0,a:0,b:0,c:0,spin:0,hit:0,dir:1};
 let shots=[],foes=[],lanes=[],drops=[],bits=[],rockets=[],dropT=6,dropN=0,wait=0,candles=[],said='',sayT=0,rubT=0,tries=0,saved=0;
-try{const s=JSON.parse(localStorage.getItem('tian-cake'));if(s){tries=s.tries|0;saved=clamp(s.round|0,0,3)}}catch{}
-const keep=()=>{try{localStorage.setItem('tian-cake',JSON.stringify({tries,round:saved}))}catch{}};
+try{const s=JSON.parse(localStorage.getItem('tian-cake'));if(s){tries=s.tries|0;saved=clamp(s.round|0,0,3);if(Array.isArray(s.own))G.own=[0,1,2,3].map(i=>s.own[i]|0);G.skips=s.skips|0}}catch{}
+const keep=()=>{try{localStorage.setItem('tian-cake',JSON.stringify({tries,round:saved,own:G.own,skips:G.skips}))}catch{}};
 const show=id=>{for(const s of document.querySelectorAll('.screen'))if(s.id!=='turn')s.hidden=s.id!==id;$('rub').hidden=!['play','intro'].includes(G.mode)};
 const say=(t,d=1.500)=>{said=t;sayT=d};
 const rubs=()=>{$('rubN').textContent='x'+P.rub};
@@ -275,7 +276,7 @@ function startRound(r,quick){
   Object.assign(P,{hp:3,inv:0,tri:0,rub:HARD.rub});G.graze=0;P.x=W/2;P.y=600;drag=null;rubs();
   $('cardT').textContent=ROUNDS[r].name;$('cardP').textContent=ROUNDS[r].line;show(quick?'':'card');scratch(.3,.12,900,3000);
 }
-function newGame(r=0){Object.assign(G,{time:0,hits:0,deaths:0,quit:false,own:[0,0,0,0],gen:0});B.x=W/2;bits=[];tries++;startRound(r)}
+function newGame(r=0){Object.assign(G,{time:0,hits:0,deaths:0,quit:false,own:r?G.own:[0,0,0,0],gen:0,skips:r?G.skips:0});B.x=W/2;bits=[];tries++;startRound(r)}
 function burst(x,y,n,cols,v=200,life=.6){for(let i=0;i<(calm?n/3:n)&&bits.length<220;i++){const a=rnd(0,TAU),s=rnd(.25,1)*v;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:life*rnd(.5,1),m:life,c:pick(cols),w:rnd(1.500,3)})}}
 function hurt(){
   if(P.inv>0||G.mode!=='play')return;
@@ -285,7 +286,8 @@ function hurt(){
     G.deaths++;G.mode='over';sayT=0;buzz([80,40,120]);
     const r=ROUNDS[G.round],left=G.round===3?Math.ceil(G.clock)+' seconds from midnight.':Math.ceil(100*B.hp/r.hp)+'% of the cake was left.';
     const L=LOSER[G.round][G.own[G.round]++]??LOSE[G.gen++%LOSE.length];$('overT').textContent=L;$('overT').style.fontSize=L.length>30?'37px':'';$('overP').textContent=`Try ${tries}. ${left}`;$('quit').hidden=G.deaths<10;
-    const a=[$('again'),$('quit')];a.forEach(b=>b.disabled=true);setTimeout(()=>{a.forEach(b=>b.disabled=false);if(G.mode==='over')a[0].focus({preventScroll:true})},450);show('over');
+    const need=SKIP-G.own[G.round];$('skip').hidden=need>0;$('skip').textContent=G.round<3?'Skip to '+ROUNDS[G.round+1].name:'Skip to midnight';if(need>0&&need<4)$('overP').textContent+=` Lose ${need} more and you can skip.`;keep();
+    const a=[$('again'),$('skip'),$('quit')];a.forEach(b=>b.disabled=true);setTimeout(()=>{a.forEach(b=>b.disabled=false);if(G.mode==='over')a[0].focus({preventScroll:true})},450);show('over');
   }else say(pick(Math.random()<.45?HITR[G.round]:HIT));
 }
 function erase(){
@@ -293,6 +295,7 @@ function erase(){
   if(P.rub<=0){say('No eraser left. Dodge.');return}
   P.rub--;rubT=.4;P.inv=Math.max(P.inv,1);rubs();scratch(.38,.3,700,1500);buzz(25);
 }
+const SKIP=5; // losses on one round before it can be skipped
 /* one dial per round: how often it attacks, how fast things fly */
 const HARD={rate:[1.65,.9,1.85,1.8],speed:[1.2,1,1.2,1.2],rub:1,inv:1,arms:5,sparks:20};
 const foe=(k,x,y,a,v,r,turn=0)=>foes.push({k,x,y,a:Math.random()*TAU,h:a,v:v*HARD.speed[G.round],r,turn,t:0,o:Math.random()*3|0,spin:k==='cane'?pick([-7,7]):k==='pill'?rnd(-3,3):0});
@@ -383,8 +386,8 @@ const CX=()=>W/2+12,CY=H*.46,cx=k=>CX()+k.i*14*1.550,cy=k=>CY-(104+k.i*k.i*.8)*1
 function blow(k){if(!k||!k.lit)return;k.lit=false;burst(cx(k),cy(k),8,[PENCIL],70,.7);scratch(.25,.2,900,300);if(k.trick){k.trick=false;k.relight=1}}
 function toEnd(){
   G.mode='end';const s=Math.round(G.time),n=G.deaths;
-  $('grade').textContent=G.quit?'F':n===0?'A':n<4?'B-':n<9?'C':n<16?'D':'D-';
-  $('stats').textContent=G.quit?`You did not beat the cake. You lost ${n} times and then asked it nicely. No 50 robux for trying.`:`Fighting time ${s/60|0}:${String(s%60).padStart(2,'0')}. Hit ${G.hits} times. Lost to a cake ${n===1?'once':n+' times'}. ${n===0?'Suspicious. Who was holding the phone?':n<9?'Annoyingly decent.':'But you did it. I am as surprised as you are.'}`;
+  $('grade').textContent=G.quit?'F':G.skips?'D-':n===0?'A':n<4?'B-':n<9?'C':n<16?'D':'D-';
+  $('stats').textContent=G.quit?`You did not beat the cake. You lost ${n} times and then asked it nicely. No 50 robux for trying.`:`Fighting time ${s/60|0}:${String(s%60).padStart(2,'0')}. Hit ${G.hits} times. Lost to a cake ${n===1?'once':n+' times'}. ${G.skips?`Skipped ${G.skips===1?'a round':G.skips+' rounds'}. I saw that.`:n===0?'Suspicious. Who was holding the phone?':n<9?'Annoyingly decent.':'But you did it. I am as surprised as you are.'}`;
   show('end');$('end').scrollTop=0;birthdaySong();title();
 }
 
@@ -462,6 +465,7 @@ $('go').onclick=()=>{wake();newGame(saved)};
 $('fresh').onclick=()=>{wake();newGame(0)};
 $('replay').onclick=()=>{wake();tries=0;newGame(0)};
 $('again').onclick=()=>{wake();tries++;startRound(G.round,true)};
+$('skip').onclick=()=>{wake();G.skips++;G.round<3?startRound(G.round+1):toCandles()};
 $('quit').onclick=()=>{wake();G.quit=true;toCandles()};
 $('resume').onclick=resume;
 const muteIcon=()=>{$('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 9.200 4 15l4 .2L13 19.500 12.600 4.300 8 8.800z"/>${loud?'<path d="M16.500 9c1.500 2 1.400 4-.1 6M19.300 6.300c2.700 3.500 2.500 8-.2 11.500"/>':'<path d="m16.500 9.500 5 5.200M21.600 9.300l-5.200 5.500"/>'}</svg>`;$('mute').setAttribute('aria-pressed',loud)};
